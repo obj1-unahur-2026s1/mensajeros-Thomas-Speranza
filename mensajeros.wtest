@@ -1,0 +1,22 @@
+import mensajeros.*
+import paquetes.*
+
+describe "mensajeros" {
+
+  test "roberto (90kg) puede llevar un paquete que está pago en un camión que tiene un acoplado. destino brooklyn" 
+  {
+    roberto.peso(90)
+    paquete.estaPago(true)
+    roberto.vehiculo(camion)
+    camion.acoplados(1)
+    assert.that(puenteBrooklyn.dejaPasar(roberto))
+  }
+
+  test "Que neo con crédito no puede llevar un paquete que no está pago a la matrix."
+  {
+    neo.tieneCredito()
+    paquete.estaPago(false)
+    assert.notThat(laMatrix.dejaPasar(neo))
+  }
+}
+//segunda parte
